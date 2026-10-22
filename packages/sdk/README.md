@@ -45,7 +45,7 @@ import { mainnet } from 'viem/chains';
 import { privateKeyToAccount } from 'viem/accounts';
 import { createBundlerClient } from 'viem/account-abstraction';
 import { toOpenAccount, erc7579Actions } from '@openzeppelin-accounts/sdk';
-import OpenAccountFactoryABI from '@openzeppelin-accounts/contracts/out/OpenAccountFactory.sol/OpenAccountFactory.json' assert { type: 'json' };
+import OpenAccountFactoryABI from '@openzeppelin-accounts/contracts/build/contracts/OpenAccountFactory.json' assert { type: 'json' };
 
 const client = createPublicClient({ chain: mainnet, transport: http() });
 const signer = privateKeyToAccount('0x<privateKey>');
@@ -56,7 +56,7 @@ const account = await toOpenAccount({
   signer,
   validator: '0x<ecdsaValidatorAddress>',
   factory: getContract({
-    address: '0x9045eF209067701bE7b78AaC216C04Ffa6543330',
+    address: '0x0A16e500F8b2A11883250e35957f89DF334EFe47',
     abi: OpenAccountFactoryABI.abi,
     client,
   }),
