@@ -3,6 +3,7 @@
 ### 16-12-2026
 
 - `viem` is now a peer dependency (`^2.44.4`). Install it alongside `@openzeppelin-accounts/sdk`.
+- `toCrossChainSigner` and `signCrossChainEnvelopes`: Removed the `fields` config option and the `fields` byte from the ERC-7964 envelope header, and extended `ERC7964_MAGIC` to 10 bytes. `domain.verifyingContract` no longer defaults to `application`. **Breaking change** to the envelope encoding.
 
 ### 25-11-2026
 
