@@ -19,6 +19,7 @@ cd "$(dirname "$0")/.."
 pnpm run clean
 COMPILE_MODE=production pnpm run compile
 
+rm -rf src/build
 mkdir -p src/build/contracts
 # `find … -exec cp` instead of `**` globs so this runs on the bash 3.2 that
 # ships with macOS. `-name '*.json' ! -name '*.dbg.json'` also folds the
