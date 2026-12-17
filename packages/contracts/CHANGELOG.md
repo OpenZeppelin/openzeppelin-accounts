@@ -1,5 +1,9 @@
 ## v0.0.1
 
+### 16-12-2026
+
+- Declare `@openzeppelin/contracts` and `@openzeppelin/contracts-upgradeable` (`^5.7.0`) as peer dependencies, and `@fhevm/solidity` (`0.11.1`) as an optional one for the confidential multisig modules.
+
 ### 26-10-2026
 
 - `ERC8043Utils`: Decode `bytes[]` element offsets relative to the array, as in the ABI encoding. Malformed lengths and offsets now return an invalid result instead of reverting.
