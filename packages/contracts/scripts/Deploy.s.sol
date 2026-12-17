@@ -26,23 +26,22 @@ contract DeployScript is BaseScript {
     address public constant DEPLOYMENT_PROXY = 0x4e59b44847b379578588920cA78FbF26c0B4956C;
 
     function run() public broadcast {
-        string memory deployments = vm.readFile("packages/contracts/deployments.json");
         // Factory
-        _deployOpenAccountFactory(deployments);
+        _deployOpenAccountFactory();
 
         // Modules
-        _deployERC7579ECDSAValidator(deployments);
-        _deployERC7579P256Validator(deployments);
-        _deployERC7579WebAuthnValidator(deployments);
-        _deployERC7579MultisigValidator(deployments);
-        _deployERC7579MultisigWeightedValidator(deployments);
-        _deployERC7579ERC20Spender(deployments);
-        _deployERC7579NativeSpender(deployments);
-        _deployERC7579SocialRecoveryExecutor(deployments);
+        _deployERC7579ECDSAValidator();
+        _deployERC7579P256Validator();
+        _deployERC7579WebAuthnValidator();
+        _deployERC7579MultisigValidator();
+        _deployERC7579MultisigWeightedValidator();
+        _deployERC7579ERC20Spender();
+        _deployERC7579NativeSpender();
+        _deployERC7579SocialRecoveryExecutor();
     }
 
-    function _deployOpenAccountFactory(string memory deployments) internal {
-        address deployedAddress = _deploy(deployments, "OpenAccountFactory", type(OpenAccountFactory).creationCode);
+    function _deployOpenAccountFactory() internal {
+        address deployedAddress = _deploy("OpenAccountFactory", type(OpenAccountFactory).creationCode);
         vm.writeJson(
             vm.serializeAddress("address", "OpenAccountFactory", deployedAddress),
             "packages/contracts/deployments.json",
@@ -59,12 +58,8 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deployERC7579ECDSAValidator(string memory deployments) internal {
-        address deployedAddress = _deploy(
-            deployments,
-            "ERC7579ECDSAValidator",
-            type(ERC7579ECDSAValidator).creationCode
-        );
+    function _deployERC7579ECDSAValidator() internal {
+        address deployedAddress = _deploy("ERC7579ECDSAValidator", type(ERC7579ECDSAValidator).creationCode);
         vm.writeJson(
             vm.serializeAddress("address", "ERC7579ECDSAValidator", deployedAddress),
             "packages/contracts/deployments.json",
@@ -72,8 +67,8 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deployERC7579P256Validator(string memory deployments) internal {
-        address deployedAddress = _deploy(deployments, "ERC7579P256Validator", type(ERC7579P256Validator).creationCode);
+    function _deployERC7579P256Validator() internal {
+        address deployedAddress = _deploy("ERC7579P256Validator", type(ERC7579P256Validator).creationCode);
         vm.writeJson(
             vm.serializeAddress("address", "ERC7579P256Validator", deployedAddress),
             "packages/contracts/deployments.json",
@@ -81,12 +76,8 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deployERC7579WebAuthnValidator(string memory deployments) internal {
-        address deployedAddress = _deploy(
-            deployments,
-            "ERC7579WebAuthnValidator",
-            type(ERC7579WebAuthnValidator).creationCode
-        );
+    function _deployERC7579WebAuthnValidator() internal {
+        address deployedAddress = _deploy("ERC7579WebAuthnValidator", type(ERC7579WebAuthnValidator).creationCode);
         vm.writeJson(
             vm.serializeAddress("address", "ERC7579WebAuthnValidator", deployedAddress),
             "packages/contracts/deployments.json",
@@ -94,12 +85,8 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deployERC7579MultisigValidator(string memory deployments) internal {
-        address deployedAddress = _deploy(
-            deployments,
-            "ERC7579MultisigValidator",
-            type(ERC7579MultisigValidator).creationCode
-        );
+    function _deployERC7579MultisigValidator() internal {
+        address deployedAddress = _deploy("ERC7579MultisigValidator", type(ERC7579MultisigValidator).creationCode);
         vm.writeJson(
             vm.serializeAddress("address", "ERC7579MultisigValidator", deployedAddress),
             "packages/contracts/deployments.json",
@@ -107,9 +94,8 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deployERC7579MultisigWeightedValidator(string memory deployments) internal {
+    function _deployERC7579MultisigWeightedValidator() internal {
         address deployedAddress = _deploy(
-            deployments,
             "ERC7579MultisigWeightedValidator",
             type(ERC7579MultisigWeightedValidator).creationCode
         );
@@ -120,8 +106,8 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deployERC7579ERC20Spender(string memory deployments) internal {
-        address deployedAddress = _deploy(deployments, "ERC7579ERC20Spender", type(ERC7579ERC20Spender).creationCode);
+    function _deployERC7579ERC20Spender() internal {
+        address deployedAddress = _deploy("ERC7579ERC20Spender", type(ERC7579ERC20Spender).creationCode);
         vm.writeJson(
             vm.serializeAddress("address", "ERC7579ERC20Spender", deployedAddress),
             "packages/contracts/deployments.json",
@@ -129,8 +115,8 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deployERC7579NativeSpender(string memory deployments) internal {
-        address deployedAddress = _deploy(deployments, "ERC7579NativeSpender", type(ERC7579NativeSpender).creationCode);
+    function _deployERC7579NativeSpender() internal {
+        address deployedAddress = _deploy("ERC7579NativeSpender", type(ERC7579NativeSpender).creationCode);
         vm.writeJson(
             vm.serializeAddress("address", "ERC7579NativeSpender", deployedAddress),
             "packages/contracts/deployments.json",
@@ -138,9 +124,8 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deployERC7579SocialRecoveryExecutor(string memory deployments) internal {
+    function _deployERC7579SocialRecoveryExecutor() internal {
         address deployedAddress = _deploy(
-            deployments,
             "ERC7579SocialRecoveryExecutor",
             type(ERC7579SocialRecoveryExecutor).creationCode
         );
@@ -151,20 +136,14 @@ contract DeployScript is BaseScript {
         );
     }
 
-    function _deploy(
-        string memory deployments,
-        string memory key,
-        bytes memory creationCode
-    ) internal returns (address) {
-        bytes memory parsedValue = vm.parseJson(deployments, string.concat("$.", block.chainid.toString(), ".", key));
-        address deployedAddress = address(uint160(uint256(bytes32(parsedValue))));
+    function _deploy(string memory key, bytes memory creationCode) internal returns (address) {
         bytes32 salt = bytes32(0);
         address predictedAddress = Create2.computeAddress(salt, keccak256(creationCode), DEPLOYMENT_PROXY);
-        if (deployedAddress == address(0) || deployedAddress.code.length == 0 || predictedAddress != deployedAddress) {
+        if (predictedAddress.code.length == 0) {
+            require(DEPLOYMENT_PROXY.code.length > 0, "Deployment proxy not available on this chain");
             (bool success) = LowLevelCall.callNoReturn(DEPLOYMENT_PROXY, abi.encodePacked(salt, creationCode));
-            require(success, "Failed to call deployment proxy");
-            deployedAddress = predictedAddress;
+            require(success && predictedAddress.code.length > 0, string.concat("Failed to deploy ", key));
         }
-        return deployedAddress;
+        return predictedAddress;
     }
 }
