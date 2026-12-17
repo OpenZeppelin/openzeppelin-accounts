@@ -8,21 +8,21 @@ OpenZeppelin Accounts delivers production-ready [ERC-7579](https://eips.ethereum
 
 | Package                                                      | Description                                                                                     |
 | :----------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| [`@openzeppelin-accounts/contracts`](./packages/contracts) | Solidity contracts: `OpenAccount`, validator modules, executor modules, and multisig primitives |
-| [`@openzeppelin-accounts/sdk`](./packages/sdk)             | TypeScript SDK: Viem-native account factories and ERC-7579 bundler client actions               |
+| [`@openzeppelin/accounts-contracts`](./packages/contracts) | Solidity contracts: `OpenAccount`, validator modules, executor modules, and multisig primitives |
+| [`@openzeppelin/accounts-sdk`](./packages/sdk)             | TypeScript SDK: Viem-native account factories and ERC-7579 bundler client actions               |
 
 ## Installation
 
 **Contracts (Hardhat / Foundry)**
 
 ```bash
-npm install @openzeppelin-accounts/contracts
+npm install @openzeppelin/accounts-contracts
 ```
 
 **SDK**
 
 ```bash
-npm install @openzeppelin-accounts/sdk viem
+npm install @openzeppelin/accounts-sdk viem
 ```
 
 ## Overview
@@ -54,8 +54,8 @@ import { createPublicClient, http, getContract, encodePacked } from 'viem';
 import { mainnet } from 'viem/chains';
 import { privateKeyToAccount } from 'viem/accounts';
 import { createBundlerClient } from 'viem/account-abstraction';
-import { toOpenAccount, erc7579Actions } from '@openzeppelin-accounts/sdk';
-import OpenAccountFactoryABI from '@openzeppelin-accounts/contracts/build/contracts/OpenAccountFactory.json' assert { type: 'json' };
+import { toOpenAccount, erc7579Actions } from '@openzeppelin/accounts-sdk';
+import OpenAccountFactoryABI from '@openzeppelin/accounts-contracts/build/contracts/OpenAccountFactory.json' assert { type: 'json' };
 
 const client = createPublicClient({ chain: mainnet, transport: http() });
 const signer = privateKeyToAccount('0x<privateKey>');

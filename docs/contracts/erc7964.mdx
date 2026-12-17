@@ -110,7 +110,7 @@ First, define the type hashes for your message structures. You'll need:
 
 ```solidity
 import { EIP712 } from '@openzeppelin/contracts/utils/cryptography/EIP712.sol';
-import { CrossChainSignatureChecker } from '@openzeppelin-accounts/contracts/utils/CrossChainSignatureChecker.sol';
+import { CrossChainSignatureChecker } from '@openzeppelin/accounts-contracts/utils/CrossChainSignatureChecker.sol';
 
 contract CrossChainApp is EIP712 {
   using CrossChainSignatureChecker for address;
@@ -201,7 +201,7 @@ Here's a complete example that puts it all together:
 pragma solidity ^0.8.24;
 
 import { EIP712 } from '@openzeppelin/contracts/utils/cryptography/EIP712.sol';
-import { CrossChainSignatureChecker } from '@openzeppelin-accounts/contracts/utils/CrossChainSignatureChecker.sol';
+import { CrossChainSignatureChecker } from '@openzeppelin/accounts-contracts/utils/CrossChainSignatureChecker.sol';
 
 contract CrossChainApp is EIP712 {
   using CrossChainSignatureChecker for address;

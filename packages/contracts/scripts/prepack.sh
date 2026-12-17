@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
-# Build step for the `@openzeppelin-accounts/contracts` npm package.
+# Build step for the `@openzeppelin/accounts-contracts` npm package.
 #
 # The published package is rooted at `src/` (see `publishConfig.directory` in
 # the outer `package.json`), so consumers import as
-# `@openzeppelin-accounts/contracts/OpenAccount.sol` without a `src/` segment
+# `@openzeppelin/accounts-contracts/OpenAccount.sol` without a `src/` segment
 # in the path. This script stages the compiled artifacts and README into
 # `src/` before pack/publish.
 #

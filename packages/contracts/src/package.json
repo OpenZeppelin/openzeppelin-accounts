@@ -1,5 +1,5 @@
 {
-  "name": "@openzeppelin-accounts/contracts",
+  "name": "@openzeppelin/accounts-contracts",
   "version": "0.0.1",
   "description": "Standardized modular tooling and SDK for EVM smart accounts",
   "author": "OpenZeppelin Accounts Contributors",

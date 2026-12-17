@@ -187,8 +187,8 @@ The library provides composable abstract modules with an internal API for develo
 
 ```solidity
 import {IERC7579Module, IERC7579Hook} from "@openzeppelin/contracts/interfaces/draft-IERC7579.sol";
-import {ERC7579Executor} from "@openzeppelin-accounts/contracts/modules/executors/ERC7579Executor.sol";
-import {ERC7579Validator} from "@openzeppelin-accounts/contracts/modules/validators/ERC7579Validator.sol";
+import {ERC7579Executor} from "@openzeppelin/accounts-contracts/modules/executors/ERC7579Executor.sol";
+import {ERC7579Validator} from "@openzeppelin/accounts-contracts/modules/validators/ERC7579Validator.sol";
 
 // Basic validator module
 abstract contract MyValidator is ERC7579Validator {}
@@ -248,7 +248,7 @@ account.execute(Mode.unwrap(mode), executionData);
 Or using the SDK:
 
 ```typescript
-import { encodeMode, encodeSingle, CALL_TYPE_CALL, EXEC_TYPE_DEFAULT } from '@openzeppelin-accounts/sdk';
+import { encodeMode, encodeSingle, CALL_TYPE_CALL, EXEC_TYPE_DEFAULT } from '@openzeppelin/accounts-sdk';
 
 const mode = encodeMode({
   callType: CALL_TYPE_CALL,
@@ -287,7 +287,7 @@ account.execute(Mode.unwrap(mode), executionData);
 Or using the SDK:
 
 ```typescript
-import { encodeMode, encodeBatch, CALL_TYPE_BATCH, EXEC_TYPE_DEFAULT } from '@openzeppelin-accounts/sdk';
+import { encodeMode, encodeBatch, CALL_TYPE_BATCH, EXEC_TYPE_DEFAULT } from '@openzeppelin/accounts-sdk';
 
 const mode = encodeMode({
   callType: CALL_TYPE_BATCH,

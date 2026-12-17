@@ -2,7 +2,7 @@ packages:
   - packages/*
 
 overrides:
-  '@openzeppelin-accounts/contracts': link:packages/contracts
+  '@openzeppelin/accounts-contracts': link:packages/contracts
   # Security patches for transitive dev dependencies pinned to vulnerable versions by their parents
   'tar': '^7.5.21'
   'ws@^8': '^8.21.0'

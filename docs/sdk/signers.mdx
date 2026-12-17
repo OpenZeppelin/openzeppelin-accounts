@@ -34,7 +34,7 @@ The two optional fields carry cross-wrapper metadata:
 Normalizes Viem's signer types into the SDK's `Signer` interface.
 
 ```typescript
-import { toSigner } from '@openzeppelin-accounts/sdk';
+import { toSigner } from '@openzeppelin/accounts-sdk';
 import { privateKeyToAccount } from 'viem/accounts';
 import { toWebAuthnAccount } from 'viem/account-abstraction';
 
@@ -56,7 +56,7 @@ Wraps an inner signer so its output matches the [ERC-7913](/accounts/contracts/e
 `abi.encode(bytes signer, bytes rawSig)`. This is the format `SignatureChecker.isValidSignatureNow` decodes when the signer length differs from 20.
 
 ```typescript
-import { toERC7913Signer } from '@openzeppelin-accounts/sdk';
+import { toERC7913Signer } from '@openzeppelin/accounts-sdk';
 ```
 
 Two config shapes are accepted.
@@ -105,7 +105,7 @@ const raw      = await wrapped.unwrap().signMessage({ message: 'hi' });      // 
 Wraps an inner signer so it produces [ERC-7964](/accounts/contracts/erc7964) cross-chain envelopes.
 
 ```typescript
-import { toCrossChainSigner } from '@openzeppelin-accounts/sdk';
+import { toCrossChainSigner } from '@openzeppelin/accounts-sdk';
 ```
 
 The wrapper takes the full list of chain-specific operations, hashes each one off-chain via viem's `hashStruct`, asks the inner signer to sign a `chainId`-free outer typed data, and packs the result into the canonical envelope:
@@ -215,7 +215,7 @@ The inner signer is asked for the cross-chain signature exactly once — the N e
 A standalone `signCrossChainEnvelopes(inner, config)` is also exported for the case where you don't have (or don't want) a wrapper instance:
 
 ```typescript
-import { signCrossChainEnvelopes } from '@openzeppelin-accounts/sdk';
+import { signCrossChainEnvelopes } from '@openzeppelin/accounts-sdk';
 
 const envelopes = await signCrossChainEnvelopes(toSigner(passkey), {
   application: app,
@@ -256,7 +256,7 @@ abi.encode(bytes[] signers, bytes[] signatures)
 ```
 
 ```typescript
-import { toMultisigner } from '@openzeppelin-accounts/sdk';
+import { toMultisigner } from '@openzeppelin/accounts-sdk';
 ```
 
 Two input shapes are accepted and can be mixed freely in the same call:
@@ -315,7 +315,7 @@ Fields like `signerBytes` propagate through outer wrappers via a spread. `toCros
 `toOpenAccount` and `toERC7579Account` accept `Signer | LocalAccount | WebAuthnAccount`. Passing an SDK `Signer` (from any wrapper) works the same way as passing a raw Viem account:
 
 ```typescript
-import { toOpenAccount, toMultisigner, toERC7913Signer, toSigner } from '@openzeppelin-accounts/sdk';
+import { toOpenAccount, toMultisigner, toERC7913Signer, toSigner } from '@openzeppelin/accounts-sdk';
 
 const signer = toMultisigner([
   { signer: toSigner(alice), signerBytes: alice.address },
