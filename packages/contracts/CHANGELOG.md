@@ -1,6 +1,5 @@
 ## v0.0.1
 
-
 ### 26-10-2026
 
 - `ERC8043Utils`: Decode `bytes[]` element offsets relative to the array, as in the ABI encoding. Malformed lengths and offsets now return an invalid result instead of reverting.
