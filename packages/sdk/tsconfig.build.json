@@ -3,5 +3,5 @@
   "compilerOptions": {
     "incremental": false
   },
-  "exclude": ["src/test/**", "src/**/*.test.ts"]
+  "exclude": ["src/test/**", "src/**/*.test.ts", "src/artifacts/*Mock.ts"]
 }
