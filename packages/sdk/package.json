@@ -1,5 +1,5 @@
 {
-  "name": "@openzeppelin-accounts/sdk",
+  "name": "@openzeppelin/accounts-sdk",
   "version": "0.0.1",
   "description": "SDK for OpenZeppelin Accounts",
   "type": "module",

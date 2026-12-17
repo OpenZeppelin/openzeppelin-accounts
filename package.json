@@ -24,7 +24,7 @@
   "devDependencies": {
     "@eslint/compat": "^1.4.1",
     "@eslint/js": "^9.39.5",
-    "@openzeppelin-accounts/contracts": "link:packages/contracts",
+    "@openzeppelin/accounts-contracts": "link:packages/contracts",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.2.6",
