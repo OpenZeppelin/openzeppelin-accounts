@@ -10,6 +10,16 @@
     "/build/contracts/*.json",
     "README.md"
   ],
+  "peerDependencies": {
+    "@fhevm/solidity": "0.11.1",
+    "@openzeppelin/contracts": "^5.7.0",
+    "@openzeppelin/contracts-upgradeable": "^5.7.0"
+  },
+  "peerDependenciesMeta": {
+    "@fhevm/solidity": {
+      "optional": true
+    }
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OpenZeppelin/openzeppelin-accounts.git"
